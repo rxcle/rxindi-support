@@ -5,7 +5,10 @@ Rxindi is a plugin for Adobe InDesign that allows for powerful one-click data me
 Rxindi comes in three editions:
 - [Rxindi Document Composer](https://exchange.adobe.com/apps/cc/6ab1bd21/rxindi-document-composer) (latest complete edition, for InDesign 2025 or newer)
 - [Rxindi Free](https://exchange.adobe.com/apps/cc/9c781333/rxindi-free) (for non-commercial and evaluation purposes)
-- [Rxindi "Classic"](https://exchange.adobe.com/apps/cc/103684/rxindi) (for InDesign 2019 or newer)
+- [Rxindi "Classic"](https://exchange.adobe.com/apps/cc/103684/rxindi) (for InDesign 2019 up to and including InDesign 2027)
+
+> [!IMPORTANT]
+> **Rxindi "Classic" is being phased out.** InDesign 2027 is the last InDesign version supported by Rxindi "Classic" (v1.5.3); it will not be updated for later InDesign versions. For new projects, use Rxindi Document Composer or Rxindi Free. Existing templates can be moved over with the help of the [Migration guide v2](v2/migration.md).
 
 ## Getting Started
 
@@ -32,6 +35,8 @@ For some hands-on action, have a look at the [examples](v2/examples/)
   - [API documentation v2](v2/api.md)
 
 #### Rxindi "Classic"
+
+_Being phased out - InDesign 2027 is the last supported version. See the [Migration guide v2](v2/migration.md) for moving templates to Rxindi Document Composer._
 
   - [Full user manual v1](v1/help.md)
   - [Release notes v1](v1/releasenotes.md)

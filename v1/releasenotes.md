@@ -2,7 +2,11 @@
 
 ## This release
 
-**Version 1.5.2**
+**Version 1.5.3** | _2026-11-20_
+
+- InDesign 2027 support
+
+**Version 1.5.2** | _2025-09-28_
 
 - InDesign 2026 support
 
@@ -128,4 +132,4 @@ The Options menu has been expanded with a new Sub-menu: `Display`. It contains t
 - Initial release
 
 ---
-Copyright ® 2020-2025 Rxcle. All Rights reserved.
+Copyright ® 2020-2026 Rxcle. All Rights reserved.

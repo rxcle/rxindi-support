@@ -137,12 +137,12 @@ ${?HasTitle=1}${=Title} ${.}${=LastName}
 
 Let us break this down into its individual elements
 
-| Part             | Statement   | Description |
-|------------------|-------------|-------------|
-| `${?HasTitle=1}` | `IF`        | The `?` indicates that this is an `IF` statement. It is immediately followed by an expression, in this case `ShouldShowTitle`. If this has value "1" then consecutive statements are processed.
-| `${=Title}`      | `OUTPUT`    | Output the value of `Title`, but because it directly follows the `IF` statement, this only happens if that evaluated to _true_.
-| `${.}`           | `END`       | This ends the _statement block_ started by the `IF` statement. It is necessary here because otherwise _everything_ following the `IF` would be processed only if that evaluated to _true_. We only wanted the `OUTPUT` statement for the Title to be conditional though so that is why we end the block here.
-| `${=LastName}`   | `OUTPUT`    | Output the value of `LastName`. Because this follows an `END` this statement is _not_ conditional and always processed.
+| Part             | Statement | Description                                                                                                                                                                                                                                                                                                   |
+| ---------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `${?HasTitle=1}` | `IF`      | The `?` indicates that this is an `IF` statement. It is immediately followed by an expression, in this case `ShouldShowTitle`. If this has value "1" then consecutive statements are processed.                                                                                                               |
+| `${=Title}`      | `OUTPUT`  | Output the value of `Title`, but because it directly follows the `IF` statement, this only happens if that evaluated to _true_.                                                                                                                                                                               |
+| `${.}`           | `END`     | This ends the _statement block_ started by the `IF` statement. It is necessary here because otherwise _everything_ following the `IF` would be processed only if that evaluated to _true_. We only wanted the `OUTPUT` statement for the Title to be conditional though so that is why we end the block here. |
+| `${=LastName}`   | `OUTPUT`  | Output the value of `LastName`. Because this follows an `END` this statement is _not_ conditional and always processed.                                                                                                                                                                                       |
 
 The following example shows a statement that outputs either the Title _or_ FirstName and always the LastName:.
 
@@ -152,10 +152,10 @@ ${?HasTitle=1}${=Title} ${:}${=FirstName} ${.}${=LastName}
 
 This statement-set is similar to the previous one, only the new statements will be explained.
 
-| Part            | Statement | Description |
-|-----------------|-----------|-------------|
-| `${:}`          | `ELSE`    | Ends the _statement block_ started by the `IF` statement and starts a new statement block that only is processed if the preceding `IF` evaluated to _false_.
-| `${=FirstName}` | `OUTPUT`  | Output the value of `FirstName`. Because it follows an `ELSE` statement, it will only be processed if the initial `IF` evaluated to _false_.
+| Part            | Statement | Description                                                                                                                                                  |
+| --------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `${:}`          | `ELSE`    | Ends the _statement block_ started by the `IF` statement and starts a new statement block that only is processed if the preceding `IF` evaluated to _false_. |
+| `${=FirstName}` | `OUTPUT`  | Output the value of `FirstName`. Because it follows an `ELSE` statement, it will only be processed if the initial `IF` evaluated to _false_.                 |
 
 
 The example can also be written using an alternative syntax as follows:
@@ -241,14 +241,14 @@ An example of a statement with two arguments:
 ${@PersonDetails,Person[1]}
 ```
 
-| Part            | Meaning |
-|-----------------|---------|
-| `${`            | Placeholder start
-| `@`             | Statement symbol - `PLACE`
-| `PersonDetails` | Main argument - Component name
-| `,`             | Argument separator
-| `Person[1]`     | Second argument - XPath for context
-| `}`             | Placeholder end
+| Part            | Meaning                             |
+| --------------- | ----------------------------------- |
+| `${`            | Placeholder start                   |
+| `@`             | Statement symbol - `PLACE`          |
+| `PersonDetails` | Main argument - Component name      |
+| `,`             | Argument separator                  |
+| `Person[1]`     | Second argument - XPath for context |
+| `}`             | Placeholder end                     |
 
 
 ## Blocks
@@ -300,18 +300,18 @@ The processing parameter can also be set and viewed from the Rxindi panel, but i
 ---
 # Statement Reference
 
-| Name        | S   | Arguments                                                 | Description |
-|-------------|-----|-----------------------------------------------------------|-------------|
-| `OUTPUT`    | `=` | `1` XPath<br/>`2` Target _opt_                            | Output content from the given path in the data source to the document.
-| `IF`        | `?` | `1` XPath                                                 | Only include/process following content if expression is _true_.
-| `LOOP`      | `*` | `1` XPath<br/> **or** Number                              | Repeat following content based on iteration over expression or number
-| `ELSE`      | `:` | `none`                                                    | Only include/process following content if preceding `IF` is false or preceding `LOOP` has no items.
-| `COMPONENT` | `#` | `1` Name                                                  | Define a Component. Everything following this statement up to the matching `END` statement is part of the Component. Use `PLACE` to instantiate.
-| `PLACE`     | `@` | `1` Comp<br/>`2` XPath _opt_                              | Instantiate a defined component. Optional path specifies the data context for the Component instance.
-| `END`       | `.` | `none`                                                    | End block started by `COMPONENT`, `IF`, `LOOP` or `ELSE`.
-| `SCRIPT`    | `&` | `1` Script name<br/>`2` Target _opt_<br/>`3+` XPath _opt_ | Execute the external script with the given name, optionally passing a specific target and/or the result of any number of XPath Expressions.
-| `ACTION`    | `!` | `1` Action type<br/>`2` Target _opt_                      | Execute an action of the given type, optionally on a specific target.
-| `ROWREPEAT` | `-` | `1` XPath<br/> **or** Number                              | Repeat table row based on iteration over expression or number
+| Name        | S   | Arguments                                                 | Description                                                                                                                                      |
+| ----------- | --- | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `OUTPUT`    | `=` | `1` XPath<br/>`2` Target _opt_                            | Output content from the given path in the data source to the document.                                                                           |
+| `IF`        | `?` | `1` XPath                                                 | Only include/process following content if expression is _true_.                                                                                  |
+| `LOOP`      | `*` | `1` XPath<br/> **or** Number                              | Repeat following content based on iteration over expression or number                                                                            |
+| `ELSE`      | `:` | `none`                                                    | Only include/process following content if preceding `IF` is false or preceding `LOOP` has no items.                                              |
+| `COMPONENT` | `#` | `1` Name                                                  | Define a Component. Everything following this statement up to the matching `END` statement is part of the Component. Use `PLACE` to instantiate. |
+| `PLACE`     | `@` | `1` Comp<br/>`2` XPath _opt_                              | Instantiate a defined component. Optional path specifies the data context for the Component instance.                                            |
+| `END`       | `.` | `none`                                                    | End block started by `COMPONENT`, `IF`, `LOOP` or `ELSE`.                                                                                        |
+| `SCRIPT`    | `&` | `1` Script name<br/>`2` Target _opt_<br/>`3+` XPath _opt_ | Execute the external script with the given name, optionally passing a specific target and/or the result of any number of XPath Expressions.      |
+| `ACTION`    | `!` | `1` Action type<br/>`2` Target _opt_                      | Execute an action of the given type, optionally on a specific target.                                                                            |
+| `ROWREPEAT` | `-` | `1` XPath<br/> **or** Number                              | Repeat table row based on iteration over expression or number                                                                                    |
 
 ## OUTPUT (`=`)
 Outputs the result of a given XPath expression, relative to the current data context.
@@ -332,10 +332,10 @@ If only a path is provided, then the content is output at the start point of the
 The `OUTPUT` statement behaves differently depending on the type of frame targeted.
 
 | Type    | Behavior                                                                                                                       |
-|---------|--------------------------------------------------------------------------------------------------------------------------------|
+| ------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | Text    | Output content is appended to the existing content.                                                                            |
 | Image   | Output content is interpreted as a path to a valid image file, which is placed in the image frame (replacing an existing one). |
-| QR Code | Output content is used as new values for the QR Code.                                                                       |
+| QR Code | Output content is used as new values for the QR Code.                                                                          |
 
 Note that the target frame must already have the desired type in the template document. Rxindi will never change the type of frame on output.
 
@@ -443,17 +443,17 @@ When looping over an expression result that returns items from the data, the dat
 
 The following special attributes are available for expressions of the child block on the current context:
 
-| Attribute    | Type    | Meaning |
-|--------------|---------|---------|
-| `@rxc-index` | Number  | The current index, starts at 1 
-| `@rxc-count` | Number  | Total number of items in the loop
-| `@rxc-first` | Boolean | True only if the current iteration is over the first item
-| `@rxc-last`  | Boolean | True only if the current iteration is over the last item
+| Attribute    | Type    | Meaning                                                   |
+| ------------ | ------- | --------------------------------------------------------- |
+| `@rxc-index` | Number  | The current index, starts at 1                            |
+| `@rxc-count` | Number  | Total number of items in the loop                         |
+| `@rxc-first` | Boolean | True only if the current iteration is over the first item |
+| `@rxc-last`  | Boolean | True only if the current iteration is over the last item  |
 
 The type of the return type of the specified path specifies what the exact behavior is for `LOOP`. These match the main types for XPath.
 
 | Return type                                | Behavior                                                                                      | Context Change |
-|--------------------------------------------|-----------------------------------------------------------------------------------------------|----------------|
+| ------------------------------------------ | --------------------------------------------------------------------------------------------- | -------------- |
 | Empty (No Result)                          | No loop                                                                                       | No             |
 | Number                                     | No loop if number is `<= 0` otherwise loop `value` number of times (using _floor_ of decimal) | No             |
 | Boolean                                    | No loop if `false`, loop once if `true`                                                       | No             |
@@ -605,14 +605,14 @@ Scripts must be in the Adobe ExtendScript (js/jsx) or UXP Script (idjs) format a
 
 From within the script, the global ExtendScript variables `app` and `document` are not available. Instead, the global `script` variable has an object that contains properties relevant to the context in which the script executes:
 
-| Property     | Type                        | Description |
-|--------------|-----------------------------|-------------|
-| `document`   | `Document`                  | The InDesign Document currently being processed. Use `document.parent` to get the `Application` object in ExtendScript.
-| `datasource` | `string`                    | File path to the data source. Can be an empty string.
-| `parameter`  | `string`                    | Global processing parameter. Can be an empty string.
-| `name`       | `string`                    | Name of the current script
-| `target`     | `InsertionPoint` or `Frame` | Target for current script. For scripts called from within a Story, without an explicit target this will be an `InsertionPoint`. When called with a target frame name this will be a `TextFrame` or `SplineItem` (typically a `Rectangle`).
-| `args`       | `Array`                     | Array of additional arguments passed to the script.
+| Property     | Type                        | Description                                                                                                                                                                                                                                |
+| ------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `document`   | `Document`                  | The InDesign Document currently being processed. Use `document.parent` to get the `Application` object in ExtendScript.                                                                                                                    |
+| `datasource` | `string`                    | File path to the data source. Can be an empty string.                                                                                                                                                                                      |
+| `parameter`  | `string`                    | Global processing parameter. Can be an empty string.                                                                                                                                                                                       |
+| `name`       | `string`                    | Name of the current script                                                                                                                                                                                                                 |
+| `target`     | `InsertionPoint` or `Frame` | Target for current script. For scripts called from within a Story, without an explicit target this will be an `InsertionPoint`. When called with a target frame name this will be a `TextFrame` or `SplineItem` (typically a `Rectangle`). |
+| `args`       | `Array`                     | Array of additional arguments passed to the script.                                                                                                                                                                                        |
 
 You can report back errors or log custom messages to the Rxindi log using the return value of a script.
 
@@ -648,12 +648,12 @@ Scripts can be triggered automatically on certain key moments during the process
 
 To change the trigger behavior for a script, use a colon `:` character directly after the script name, followed by the name of the trigger on which to execute the script. For example, the statement `${&Export.js:end}` calls a script called "Export.js" on the `end` trigger, which is invoked when all other processing is done. The following triggers are available, and run in the indicated order:
 
-| Trigger            | Behavior |
-|--------------------|----------|
-| `init`             | Run script before any other processing has occurred, and _before_ the data source is loaded. Scripts executed with this trigger may optionally return a path to the (alternate) data source to use.
-| `start`            | Run script after the data source is loaded and preprocessing has completed, but _before_ any other regular statements.
-| `inline` (default) | Run script inline during normal processing flow.
-| `end`              | Run script after all other processing is successfully completed.
+| Trigger            | Behavior                                                                                                                                                                                            |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `init`             | Run script before any other processing has occurred, and _before_ the data source is loaded. Scripts executed with this trigger may optionally return a path to the (alternate) data source to use. |
+| `start`            | Run script after the data source is loaded and preprocessing has completed, but _before_ any other regular statements.                                                                              |
+| `inline` (default) | Run script inline during normal processing flow.                                                                                                                                                    |
+| `end`              | Run script after all other processing is successfully completed.                                                                                                                                    |
 
 Note that scripts triggered by anything other than `inline` do _not_ participate in regular flow logic. They are _always_ executed (once), regardless if they are declared e.g. inside an IF or LOOP statement. 
 
@@ -744,7 +744,7 @@ ${!state:Big,MsoA}
 Below is a list of all available actions. Note that some actions take an additional action type argument which is separated from the action type using a colon `:`. Do not confuse the action type argument (colon) with statement arguments (separated by a comma) or statement separators in a placeholder (semicolon). Action type names are given here in all lowercase, but they are case-insensitive.
 
 | Action Type       | Description                                                                                          | Target      |
-|-------------------|------------------------------------------------------------------------------------------------------|-------------|
+| ----------------- | ---------------------------------------------------------------------------------------------------- | ----------- |
 | `hide`            | Hides the target or current frame.                                                                   | Optional    |
 | `show`            | Shows the target or current frame if hidden.                                                         | Optional    |
 | `state:<name>`    | Apply the State with the specified name to the target frame, which must be a multi-state object.     | Required    |
@@ -821,7 +821,7 @@ As the name implies, `Default` is the default mapping mode and active when first
 Here is an overview on the modes and its effect on the file type:
 
 | Mapping Mode | XML       | JSON                         | CSV & XLSX                                    |
-|--------------|-----------|------------------------------|-----------------------------------------------|
+| ------------ | --------- | ---------------------------- | --------------------------------------------- |
 | `Default`    | _Ignored_ | Map property to element name | Map column header to element name             |
 | `Raw`        | _Ignored_ | Use generic element `p`      | Use generic element `c`, treat header as data |
 | `Classic`    | _Ignored_ | _Map like Rxindi 1.3_        | _Map like Rxindi 1.3_                         |
@@ -1247,14 +1247,14 @@ XLSX can be mapped to XML using either the `Default`, `Raw` or `Classic` mapping
 
 Example source XLSX with two sheets: 
 
-|     | `A`           | `B`       | `C`   | `D`           |
-|-----|---------------|-----------|-------|---------------|
-| `1` | **Location**  | **Value** |       | **Time Zone** |
-| `2` | New York      | 2         | TRUE  |               |
-| `3` | Amsterdam     | 43        |       | CET           |
-| `4` | Brussels      | 4         | FALSE |               |
-| `5` | Paris         | 5         |       |               |
-| `6` | Berlin        | 34        |       |               |
+|     | `A`          | `B`       | `C`   | `D`           |
+| --- | ------------ | --------- | ----- | ------------- |
+| `1` | **Location** | **Value** |       | **Time Zone** |
+| `2` | New York     | 2         | TRUE  |               |
+| `3` | Amsterdam    | 43        |       | CET           |
+| `4` | Brussels     | 4         | FALSE |               |
+| `5` | Paris        | 5         |       |               |
+| `6` | Berlin       | 34        |       |               |
 
 `[DataSheet]` `Other`
 
@@ -1508,11 +1508,11 @@ eventObj.dispatch();
 
 The properties on the data JSON object are as follows
 
-| Property       | Type     | Meaning           |
-|----------------|----------|-------------------|
-| `type`         | `string` | Must be `process` |
-| `datasource`   | `string` | Optional full path to the Data Source to use. Use an empty string to clear, non-string values are ignored. |
-| `parameter`    | `string` | Optional process parameter to use. Use an empty string to clear, non-string values are ignored. |
+| Property     | Type     | Meaning                                                                                                    |
+| ------------ | -------- | ---------------------------------------------------------------------------------------------------------- |
+| `type`       | `string` | Must be `process`                                                                                          |
+| `datasource` | `string` | Optional full path to the Data Source to use. Use an empty string to clear, non-string values are ignored. |
+| `parameter`  | `string` | Optional process parameter to use. Use an empty string to clear, non-string values are ignored.            |
 
 
 Note that the API is only available when the Rxindi plugin is active and its panel is visible in InDesign. The API works asynchronously, meaning that the call to `dispatch` returns immediately and processing is scheduled in the background and will only start if the current script is fully completed. In order to perform additional scripting actions _after_ processing you can use a `SCRIPT` Rxindi statement in the template document using the `end` trigger. 
@@ -1520,4 +1520,4 @@ Note that the API is only available when the Rxindi plugin is active and its pan
 As with processing through the Rxindi panel, the currently active document in InDesign is used, and it has to be unmodified. To use a specific (other) document, load, activate (and if necessary save) it first via script before invoking the process API call.
 
 ---
-Copyright ® 2020-2024 Rxcle. All Rights reserved.
+Copyright ® 2020-2026 Rxcle. All Rights reserved.
